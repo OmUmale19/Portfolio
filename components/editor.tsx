@@ -1,9 +1,10 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { ProjectCard } from "@/components/project-card";
-import { about, competitive, contact, FileId, hero, projects, skills } from "@/data/content";
+import { RatingGraph } from "@/components/rating-graph";
+import { about, competitive, contact, FileId, hero, PlatformId, projects, skills } from "@/data/content";
 
 type EditorProps = {
   activeFile: FileId;
@@ -118,48 +119,155 @@ function HomeView({ onOpenFile }: { onOpenFile: (file: FileId) => void }) {
 }
 
 function CompetitiveView() {
+  const [selectedPlatform, setSelectedPlatform] = useState<PlatformId>("leetcode");
+  const [liveStats, setLiveStats] = useState<{
+    totalSolved?: string;
+    leetcode?: { solved: number; rating: number };
+    codeforces?: { solved: number; rating: number };
+    codechef?: { solved: number; rating: number };
+  } | null>(null);
+  const [isLoadingStats, setIsLoadingStats] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch("/api/stats")
+      .then((res) => res.json())
+      .then((data) => {
+        if (isMounted && data) {
+          setLiveStats(data);
+        }
+      })
+      .catch((err) => console.error("Failed to fetch live stats", err))
+      .finally(() => {
+        if (isMounted) setIsLoadingStats(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const statsList = competitive.stats.map((stat) => {
+    if (stat.label.toLowerCase().includes("problems solved") && liveStats?.totalSolved) {
+      return { ...stat, value: liveStats.totalSolved, isLive: true };
+    }
+    if (stat.label.toLowerCase().includes("leetcode rating") && liveStats?.leetcode?.rating) {
+      return { ...stat, value: String(liveStats.leetcode.rating) };
+    }
+    if (stat.label.toLowerCase().includes("codeforces rating") && liveStats?.codeforces?.rating) {
+      return { ...stat, value: String(liveStats.codeforces.rating) };
+    }
+    return stat;
+  });
+
   return (
     <motion.section
       {...sectionMotion}
       className={`mx-auto flex h-full min-h-0 max-w-5xl flex-1 flex-col ${hiddenScrollClass} pr-2`}
     >
       <EditorHeader file="competitive.tsx" accent="#ff7b72" lineHint="function CompetitiveView()" />
-      <div className="space-y-8">
+      <div className="space-y-8 pb-8">
         <div>
           <h2 className="text-3xl font-semibold text-white">{competitive.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-8 text-slate-300">{competitive.body}</p>
         </div>
         <div className="grid gap-5 lg:grid-cols-3">
-          {competitive.profiles.map((p, index) => (
-            <motion.div
-              key={p.platform}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08 * index }}
-              className="rounded-2xl border border-border bg-panel p-6"
-              style={{ "--tw-border-opacity": 1 } as CSSProperties}
-            >
-              <div className="mb-3 text-xs uppercase tracking-[0.22em] text-muted">{p.platform}</div>
-              <div className="text-lg font-semibold" style={{ color: p.accent }}>{p.handle}</div>
-              <div className="mt-1 text-3xl font-semibold font-mono" style={{ color: p.accent }}>{p.rating}</div>
-              <div className="mt-2 text-xs text-slate-400">{p.detail}</div>
-            </motion.div>
-          ))}
+          {competitive.profiles.map((p, index) => {
+            const isSelected = selectedPlatform === p.id;
+            const liveRating =
+              p.id === "leetcode" && liveStats?.leetcode?.rating
+                ? String(liveStats.leetcode.rating)
+                : p.id === "codeforces" && liveStats?.codeforces?.rating
+                ? String(liveStats.codeforces.rating)
+                : p.rating;
+
+            const liveDetail =
+              p.id === "leetcode" && liveStats?.leetcode?.solved
+                ? `${liveStats.leetcode.solved}+ problems solved`
+                : p.id === "codeforces" && liveStats?.codeforces?.solved
+                ? `${liveStats.codeforces.solved}+ problems solved`
+                : p.id === "codechef" && liveStats?.codechef?.solved
+                ? `${liveStats.codechef.solved}+ problems solved`
+                : p.detail;
+
+            return (
+              <motion.div
+                key={p.platform}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 * index }}
+                onClick={() => {
+                  setSelectedPlatform(p.id);
+                  if (p.profileUrl) {
+                    window.open(p.profileUrl, "_blank", "noopener,noreferrer");
+                  }
+                }}
+                className={`group cursor-pointer rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 ${
+                  isSelected
+                    ? "border-accent/60 bg-panel shadow-lg shadow-accent/5"
+                    : "border-border bg-panel/70 hover:border-slate-600"
+                }`}
+                style={{ "--tw-border-opacity": 1 } as CSSProperties}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs uppercase tracking-[0.22em] text-muted">{p.platform}</span>
+                  <div className="flex items-center gap-2">
+                    {isSelected && (
+                      <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-accent/20 text-accent border border-accent/30">
+                        Active Graph
+                      </span>
+                    )}
+                    <span className="text-xs text-slate-400 group-hover:text-accent transition-colors flex items-center gap-1 font-medium">
+                      Profile ↗
+                    </span>
+                  </div>
+                </div>
+                <div className="text-lg font-semibold" style={{ color: p.accent }}>{p.handle}</div>
+                <div className="mt-1 text-3xl font-semibold font-mono" style={{ color: p.accent }}>{liveRating}</div>
+                <div className="mt-2 text-xs text-slate-400">{liveDetail}</div>
+              </motion.div>
+            );
+          })}
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {competitive.stats.map((stat, index) => (
+          {statsList.map((stat, index) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 * index }}
-              className="rounded-2xl border border-border bg-panel p-5"
+              className="relative rounded-2xl border border-border bg-panel p-5"
             >
-              <div className="text-xs uppercase tracking-[0.22em] text-muted">{stat.label}</div>
-              <div className="mt-3 text-2xl font-semibold text-accent">{stat.value}</div>
+              <div className="flex items-center justify-between">
+                <div className="text-xs uppercase tracking-[0.22em] text-muted">{stat.label}</div>
+                {(stat as any).isLive && (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    Live API
+                  </span>
+                )}
+              </div>
+              <div className="mt-3 text-2xl font-semibold text-accent">
+                {isLoadingStats && (stat as any).isLive ? (
+                  <span className="animate-pulse text-slate-500">Syncing...</span>
+                ) : (
+                  stat.value
+                )}
+              </div>
             </motion.div>
           ))}
         </div>
+
+        {/* Rating Graph Component */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          <RatingGraph
+            activePlatform={selectedPlatform}
+            onPlatformChange={setSelectedPlatform}
+          />
+        </motion.div>
       </div>
     </motion.section>
   );
