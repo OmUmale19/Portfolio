@@ -40,42 +40,31 @@ export function PortfolioShell() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden px-3 py-3 sm:px-5 sm:py-5 lg:px-8 lg:py-8">
+    <main className="h-screen w-screen overflow-hidden p-0 bg-[#0a0e14]">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="mx-auto max-w-7xl"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="h-full w-full flex flex-col"
       >
-        <div className="mb-4 flex items-center justify-between px-1 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileSidebarOpen(true)}
-            className="rounded-xl border border-border bg-white/5 px-4 py-2 text-sm text-slate-100"
-          >
-            Explorer
-          </button>
-          <div className="text-xs uppercase tracking-[0.22em] text-muted">{activeFile}</div>
-        </div>
-
-        <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#0b1017]/90 shadow-editor backdrop-blur">
+        <div className="flex flex-1 flex-col overflow-hidden bg-[#0b1017]/95 shadow-2xl backdrop-blur">
           <Topbar />
-          <div className="flex h-[calc(100vh-6.5rem)] flex-col lg:flex-row">
+          <div className="flex flex-1 min-h-0 flex-col lg:flex-row">
             <Sidebar
               activeFile={activeFile}
               onOpenFile={openFile}
               mobileOpen={mobileSidebarOpen}
               onCloseMobile={() => setMobileSidebarOpen(false)}
             />
-            <section className="flex min-h-0 flex-1 flex-col">
+            <section className="flex min-h-0 flex-1 flex-col overflow-hidden">
               <Tabs activeFile={activeFile} openFiles={openFiles} onSelect={openFile} onClose={closeFile} />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeFile}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.28, ease: "easeOut" }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
                   className="flex min-h-0 flex-1 flex-col"
                 >
                   <Editor activeFile={activeFile} onOpenFile={openFile} />

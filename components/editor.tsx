@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ProjectCard } from "@/components/project-card";
 import { RatingGraph } from "@/components/rating-graph";
 import { about, competitive, contact, FileId, hero, PlatformId, projects, skills } from "@/data/content";
@@ -19,6 +19,9 @@ const sectionMotion = {
 
 const hiddenScrollClass =
   "min-h-0 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden";
+
+const visibleScrollClass =
+  "min-h-0 overflow-y-auto scrollbar-visible pr-6 sm:pr-8 lg:pr-10";
 
 export function Editor({ activeFile, onOpenFile }: EditorProps) {
   return (
@@ -162,7 +165,7 @@ function CompetitiveView() {
   return (
     <motion.section
       {...sectionMotion}
-      className={`mx-auto flex h-full min-h-0 max-w-5xl flex-1 flex-col ${hiddenScrollClass} pr-2`}
+      className={`w-full flex h-full min-h-0 flex-1 flex-col ${visibleScrollClass}`}
     >
       <EditorHeader file="competitive.tsx" accent="#ff7b72" lineHint="function CompetitiveView()" />
       <div className="space-y-8 pb-8">
@@ -275,6 +278,15 @@ function CompetitiveView() {
 
 
 function AboutView() {
+  const projectsShippedCount = String(projects.length).padStart(2, "0");
+
+  const dynamicAboutStats = about.stats.map((stat) => {
+    if (stat.label.toLowerCase().includes("projects shipped")) {
+      return { ...stat, value: projectsShippedCount };
+    }
+    return stat;
+  });
+
   return (
     <motion.section
       {...sectionMotion}
@@ -291,7 +303,7 @@ function AboutView() {
           ))}
         </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-          {about.stats.map((stat, index) => (
+          {dynamicAboutStats.map((stat, index) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 12 }}
@@ -310,25 +322,121 @@ function AboutView() {
 }
 
 function ProjectsView() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [sortBy, setSortBy] = useState<string>("Latest");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+
+  const categories = ["All", "Full Stack", "Systems & Backend", "AI & ML", "Frontend & Tools"];
+
+  const filteredProjects =
+    selectedCategory === "All"
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
+
   return (
     <motion.section
       {...sectionMotion}
-      className={`mx-auto flex h-full min-h-0 max-w-6xl flex-1 flex-col ${hiddenScrollClass} pr-2`}
+      className={`w-full flex h-full min-h-0 flex-1 flex-col ${visibleScrollClass}`}
     >
-      <EditorHeader file="projects.tsx" accent="#ff7b72" lineHint="const projects = []" />
-      <div className="mb-8 flex items-end justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-semibold text-white">Featured Projects</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">
-            Selected work focused on product clarity, measurable outcomes, and visual depth.
-          </p>
+      <EditorHeader file="projects.tsx" accent="#ff7b72" lineHint="const projects: Project[] = [...]" />
+
+      {/* Top Filter Bar Matching Reference Image */}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        {/* Left Side Dropdowns */}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Category Dropdown Pill */}
+          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#121721] px-3 py-1.5 text-xs text-slate-300">
+            <span className="text-slate-400">Category</span>
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="bg-transparent text-white font-medium outline-none cursor-pointer"
+            >
+              {categories.map((cat) => (
+                <option key={cat} value={cat} className="bg-[#121721] text-white">
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Sort By Dropdown Pill */}
+          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#121721] px-3 py-1.5 text-xs text-slate-300">
+            <span className="text-slate-400">Sort by</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="bg-transparent text-white font-medium outline-none cursor-pointer"
+            >
+              <option value="Latest" className="bg-[#121721] text-white">
+                Latest
+              </option>
+
+              <option value="Featured" className="bg-[#121721] text-white">
+                Featured
+              </option>
+            </select>
+          </div>
+        </div>
+
+        {/* Right Side View Mode Toggles & Counter */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center rounded-xl border border-white/10 bg-[#121721] p-1 gap-1">
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className={`rounded-lg px-2.5 py-1 text-xs transition-colors ${
+                viewMode === "grid" ? "bg-accent/20 text-accent font-semibold" : "text-slate-400 hover:text-white"
+              }`}
+              title="Grid View"
+            >
+              ⠿
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              className={`rounded-lg px-2.5 py-1 text-xs transition-colors ${
+                viewMode === "list" ? "bg-accent/20 text-accent font-semibold" : "text-slate-400 hover:text-white"
+              }`}
+              title="List View"
+            >
+              ≡
+            </button>
+          </div>
+
+          <div className="rounded-xl border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent">
+            {filteredProjects.length} Projects
+          </div>
         </div>
       </div>
-      <div className="grid gap-5 lg:grid-cols-3">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} />
-        ))}
+
+      <div className="mb-6">
+        <h2 className="text-3xl font-bold text-white">Featured Engineering Work</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+          Full-stack web applications, AI anomaly detection systems, and scalable backend services.
+        </p>
       </div>
+
+      {/* Projects Grid */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={selectedCategory}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.3 }}
+          className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 pb-8"
+        >
+          {filteredProjects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index}
+              isFeatured={false}
+            />
+          ))}
+        </motion.div>
+      </AnimatePresence>
     </motion.section>
   );
 }

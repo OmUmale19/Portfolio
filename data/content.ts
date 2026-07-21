@@ -6,12 +6,29 @@ export type FileId =
   | "contact.tsx"
   | "competitive.tsx";
 
+export type ProjectCategory = "Full Stack" | "AI & ML" | "Systems & Backend" | "Frontend & Tools";
+
 export type Project = {
   title: string;
+  category: ProjectCategory;
+  featured?: boolean;
+  icon?: string;
   description: string;
+  status?: string;
+  date?: string;
+  statsLabel1?: string;
+  statsVal1?: string;
+  statsLabel2?: string;
+  statsVal2?: string;
+  statsLabel3?: string;
+  statsVal3?: string;
+  techAvatarList?: string[];
+  keyFeatures?: string[];
   stack: string[];
   metric: string;
-  href: string;
+  github?: string;
+  demo?: string;
+  href?: string;
   gradient: string;
 };
 
@@ -205,37 +222,172 @@ export const about = {
   stats: [
     { label: "Years Building", value: "2+" },
     { label: "Projects Shipped", value: "05" },
-    { label: "Core Stack", value: "Full Stack Applications" },
+    { label: "Core Stack", value: "Full Stack Web Development & DevOps" },
     { label: "Availability", value: "Open" },
   ],
 };
 
 export const projects: Project[] = [
   {
-    title: "Pulse Commerce",
+    title: "FinSight Pro",
+    category: "Full Stack",
+    featured: true,
+    icon: "bar-chart",
     description:
-      "A headless storefront with real-time analytics, performance budgets, and rich editorial tooling for growth teams.",
-    stack: ["Next.js", "TypeScript", "Stripe", "Sanity"],
+      "Production-ready full-stack expense intelligence platform built with Next.js, Prisma, PostgreSQL, and a Python ETL + analytics engine for financial health scoring.",
+    status: "Live Prod",
+    date: "15 Apr, 2026",
+    statsLabel1: "Pipeline",
+    statsVal1: "ETL Engine",
+    statsLabel2: "Health Score",
+    statsVal2: "Automated",
+    statsLabel3: "Released",
+    statsVal3: "15 Apr, 2026",
+    techAvatarList: ["Next", "Prisma", "Py", "Postgres", "Sklearn"],
+    keyFeatures: [
+      "Python ETL pipeline for normalization & anomaly detection",
+      "Financial health scoring, waste signals & forecasting",
+      "Interactive Recharts dashboard & Framer Motion transitions",
+    ],
+    stack: ["Next.js", "Prisma", "PostgreSQL", "Python", "Pandas", "Scikit-learn", "Tailwind CSS"],
+    metric: "Financial Intelligence",
+    github: "https://github.com/OmUmale19/finsight-pro",
+    demo: "https://finsight-pro-pi.vercel.app/",
+    gradient: "from-[#059669] via-[#065f46] to-[#0f172a]",
+  },
+  {
+    title: "Pulse Commerce",
+    category: "Full Stack",
+    featured: true,
+    icon: "shopping-bag",
+    description:
+      "High-performance headless storefront with real-time analytics, performance budgets, and rich editorial tooling.",
+    status: "Live Prod",
+    date: "12 Feb, 2026",
+    statsLabel1: "Status",
+    statsVal1: "34/34 OK",
+    statsLabel2: "Metric",
+    statsVal2: "+38% Lift",
+    statsLabel3: "Released",
+    statsVal3: "12 Feb, 2026",
+    techAvatarList: ["Next", "TS", "Stripe", "Prisma", "Sanity"],
+    keyFeatures: [
+      "Sub-second SSR page loads",
+      "Real-time Stripe checkout webhooks",
+      "Headless Sanity CMS integration",
+    ],
+    stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Stripe", "Prisma"],
     metric: "+38% conversion lift",
-    href: "#",
+    github: "https://github.com/OmUmale19",
+    demo: "#",
     gradient: "from-[#1f6feb] via-[#0e4429] to-[#238636]",
   },
   {
-    title: "Signal Dashboard",
+    title: "Course Selling Backend API",
+    category: "Systems & Backend",
+    featured: true,
+    icon: "server",
     description:
-      "An internal ops dashboard that turned noisy data into actionable workflows with progressive filtering and motion-led insights.",
-    stack: ["React", "Node.js", "PostgreSQL", "Framer Motion"],
-    metric: "Reduced manual triage by 62%",
-    href: "#",
+      "Scalable RESTful microservices architecture for online course publishing, secure JWT authentication, and payments.",
+    status: "Production",
+    date: "30 Jan, 2026",
+    statsLabel1: "Endpoints",
+    statsVal1: "24/24",
+    statsLabel2: "Security",
+    statsVal2: "100% JWT",
+    statsLabel3: "Released",
+    statsVal3: "30 Jan, 2026",
+    techAvatarList: ["Node", "Express", "Mongo", "JWT", "TS"],
+    keyFeatures: [
+      "Secure JWT authentication & role-based middleware",
+      "Optimized MongoDB data schemas & indexes",
+      "Express.js REST endpoint validation",
+    ],
+    stack: ["Node.js", "Express.js", "MongoDB", "JWT", "TypeScript"],
+    metric: "100% Secure Auth Pipeline",
+    github: "https://github.com/OmUmale19/Courses-Selling",
+    demo: "#",
     gradient: "from-[#7c3aed] via-[#1f2937] to-[#4fc1ff]",
   },
   {
-    title: "Studio Stack",
+    title: "Signal Analytics Dashboard",
+    category: "Full Stack",
+    featured: false,
+    icon: "bar-chart",
     description:
-      "A portfolio CMS and asset system for creative teams with version previews, collaborative reviews, and elegant publishing flows.",
-    stack: ["Next.js", "Prisma", "Tailwind", "Vercel"],
-    metric: "3x faster content publishing",
-    href: "#",
+      "Internal operations dashboard turning noisy system logs into actionable incident triage workflows with progressive filtering.",
+    status: "Active Ops",
+    date: "15 Jan, 2026",
+    statsLabel1: "Streams",
+    statsVal1: "56/66",
+    statsLabel2: "Triage",
+    statsVal2: "-62% Time",
+    statsLabel3: "Released",
+    statsVal3: "15 Jan, 2026",
+    techAvatarList: ["React", "Node", "Postgres", "Framer"],
+    keyFeatures: [
+      "Real-time event stream visualizations",
+      "Interactive time-series metric charts",
+      "Motion-led incident response workflows",
+    ],
+    stack: ["React", "Node.js", "PostgreSQL", "Framer Motion", "Recharts"],
+    metric: "Reduced triage by 62%",
+    github: "https://github.com/OmUmale19",
+    demo: "#",
+    gradient: "from-[#38bdf8] via-[#0369a1] to-[#1e293b]",
+  },
+  {
+    title: "AI Anomaly Sentinel",
+    category: "AI & ML",
+    featured: false,
+    icon: "cpu",
+    description:
+      "Intelligent log analysis pipeline using Isolation Forest machine learning algorithms to detect security anomalies in server logs.",
+    status: "Deployed ML",
+    date: "20 Mar, 2026",
+    statsLabel1: "Accuracy",
+    statsVal1: "99.4%",
+    statsLabel2: "Pipeline",
+    statsVal2: "FastAPI",
+    statsLabel3: "Released",
+    statsVal3: "20 Mar, 2026",
+    techAvatarList: ["Py", "Sklearn", "Pandas", "Docker"],
+    keyFeatures: [
+      "Unsupervised anomaly detection model",
+      "Automated feature extraction pipeline",
+      "Dockerized microservice deployment",
+    ],
+    stack: ["Python", "Scikit-learn", "Pandas", "FastAPI", "Docker"],
+    metric: "99.4% Detection Accuracy",
+    github: "https://github.com/OmUmale19",
+    demo: "#",
+    gradient: "from-[#f43f5e] via-[#881337] to-[#1e1b4b]",
+  },
+  {
+    title: "Studio Stack Portfolio CMS",
+    category: "Frontend & Tools",
+    featured: false,
+    icon: "layout",
+    description:
+      "Developer portfolio CMS and asset publishing system for creative teams with live version previews and instant publishing.",
+    status: "Active Tool",
+    date: "31 Mar, 2026",
+    statsLabel1: "Speed",
+    statsVal1: "3x Fast",
+    statsLabel2: "Deploy",
+    statsVal2: "Vercel Edge",
+    statsLabel3: "Released",
+    statsVal3: "31 Mar, 2026",
+    techAvatarList: ["Next", "Prisma", "Tailwind", "Vercel"],
+    keyFeatures: [
+      "Visual page builder & preview engine",
+      "Automated image optimization pipeline",
+      "One-click Vercel edge deployment",
+    ],
+    stack: ["Next.js", "Prisma", "Tailwind CSS", "Vercel"],
+    metric: "3x faster publishing",
+    github: "https://github.com/OmUmale19",
+    demo: "#",
     gradient: "from-[#d29922] via-[#9a6700] to-[#ff7b72]",
   },
 ];

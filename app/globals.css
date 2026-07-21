@@ -58,3 +58,37 @@ textarea {
 .scrollbar-thin::-webkit-scrollbar-track {
   background: transparent;
 }
+
+.scrollbar-visible {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 193, 255, 0.35) rgba(255, 255, 255, 0.03);
+}
+
+.scrollbar-visible::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.scrollbar-visible::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+}
+
+.scrollbar-visible::-webkit-scrollbar-thumb {
+  background: rgba(79, 193, 255, 0.3);
+  border-radius: 999px;
+}
+
+.scrollbar-visible::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 193, 255, 0.6);
+}
+
+/* Hide Next.js Dev Indicator Logo Badge */
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+nextjs-portal,
+#nextjs-dev-tools,
+div[class*="next-mark"],
+div[class*="nextjs-toast"] {
+  display: none !important;
+}
