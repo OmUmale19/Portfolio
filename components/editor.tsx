@@ -326,12 +326,12 @@ function ProjectsView() {
   const [sortBy, setSortBy] = useState<string>("Latest");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
-  const categories = ["All", "Full Stack", "Systems & Backend", "AI & ML", "Frontend & Tools"];
+  const categories = ["All", "Agentic AI", "Full Stack", "Data Analytics", "Systems & Backend", "AI & ML", "Frontend & Tools"];
 
   const filteredProjects =
     selectedCategory === "All"
       ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+      : projects.filter((p) => p.category.toLowerCase().includes(selectedCategory.toLowerCase()));
 
   return (
     <motion.section

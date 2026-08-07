@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" width="100%" height="100%">
+  <defs>
+    <linearGradient id="emerald-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(5, 0)">
+    <!-- Outer Shield / Circle Ring -->
+    <circle cx="45" cy="45" r="34" fill="none" stroke="url(#emerald-grad)" stroke-width="4" stroke-dasharray="160 14" stroke-dashoffset="5" />
+    <circle cx="45" cy="45" r="26" fill="#064e3b" opacity="0.4" />
+
+    <!-- Financial Growth Trend Line & Bars Icon inside circle -->
+    <path d="M 28 56 L 36 46 L 44 50 L 58 32" fill="none" stroke="url(#emerald-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="58,32 50,34 56,40" fill="#34d399" />
+    <rect x="29" y="58" width="4" height="4" rx="1" fill="#34d399" opacity="0.7" />
+    <rect x="37" y="50" width="4" height="12" rx="1" fill="#34d399" opacity="0.8" />
+    <rect x="45" y="53" width="4" height="9" rx="1" fill="#34d399" opacity="0.9" />
+    <rect x="53" y="40" width="4" height="22" rx="1" fill="#34d399" />
+
+    <!-- Brand Name Text -->
+    <!-- Line 1: FINSIGHT PRO -->
+    <text x="100" y="44" font-family="'Arial Black', 'Montserrat', sans-serif" font-weight="900" font-size="26" fill="#ffffff" letter-spacing="1.5">FINSIGHT PRO</text>
+
+    <!-- Line 2: EXPENSE INTELLIGENCE -->
+    <text x="101" y="66" font-family="'Arial', 'Inter', sans-serif" font-weight="800" font-size="12" fill="#34d399" letter-spacing="4.5">EXPENSE INTELLIGENCE</text>
+  </g>
+</svg>

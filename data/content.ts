@@ -6,13 +6,14 @@ export type FileId =
   | "contact.tsx"
   | "competitive.tsx";
 
-export type ProjectCategory = "Full Stack" | "AI & ML" | "Systems & Backend" | "Frontend & Tools";
+export type ProjectCategory = "Agentic AI" | "Full Stack" | "AI & ML" | "Systems & Backend" | "Frontend & Tools" | (string & {});
 
 export type Project = {
   title: string;
   category: ProjectCategory;
   featured?: boolean;
   icon?: string;
+  image?: string;
   description: string;
   status?: string;
   date?: string;
@@ -229,10 +230,48 @@ export const about = {
 
 export const projects: Project[] = [
   {
+    title: "AI-Test Automation",
+    category: "Full Stack • Agentic AI",
+    featured: true,
+    icon: "cpu",
+    image: "/AITesting.svg",
+    description:
+      "Full-stack SaaS workspace built with Next.js 15, TypeScript, Drizzle ORM, Neon PostgreSQL, Clerk Auth, and Stripe for automated code quality workflows.",
+    status: "Live Prod",
+    date: "07 Aug, 2026",
+    statsLabel1: "Auth & DB",
+    statsVal1: "Clerk + Neon",
+    statsLabel2: "Payments",
+    statsVal2: "Stripe Webhooks",
+    statsLabel3: "Released",
+    statsVal3: "07 Aug, 2026",
+    techAvatarList: ["Next", "TS", "Drizzle", "Postgres", "Stripe", "Clerk"],
+    keyFeatures: [
+      "Authenticated workspace access with automated Clerk database user auto-provisioning",
+      "Serverless data layer with Drizzle ORM & Neon PostgreSQL with credit tracking (100 free credits)",
+      "Enterprise monetization pipeline powered by Stripe Checkout API & verified webhook endpoints",
+    ],
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "React 19",
+      "Drizzle ORM",
+      "Neon Postgres",
+      "Clerk Auth",
+      "Stripe",
+      "Tailwind CSS",
+    ],
+    metric: "Automated Credit & Billing SaaS",
+    github: "https://github.com/OmUmale19/AI-Testing-Automation-Agent",
+    demo: "https://ai-testing-automation-agent-liart.vercel.app/",
+    gradient: "from-[#6366f1] via-[#4f46e5] to-[#0f172a]",
+  },
+  {
     title: "FinSight Pro",
     category: "Full Stack",
     featured: true,
     icon: "bar-chart",
+    image: "/FinSight.svg",
     description:
       "Production-ready full-stack expense intelligence platform built with Next.js, Prisma, PostgreSQL, and a Python ETL + analytics engine for financial health scoring.",
     status: "Live Prod",
@@ -283,31 +322,32 @@ export const projects: Project[] = [
     gradient: "from-[#1f6feb] via-[#0e4429] to-[#238636]",
   },
   {
-    title: "Course Selling Backend API",
-    category: "Systems & Backend",
+    title: "Sales Analytics Dashboard",
+    category: "Data Analytics",
     featured: true,
-    icon: "server",
+    icon: "bar-chart",
+    image: "/SalesAnalytics.svg",
     description:
-      "Scalable RESTful microservices architecture for online course publishing, secure JWT authentication, and payments.",
+      "Interactive Power BI executive dashboard integrated with MySQL to analyze revenue, profit, customer performance, and regional sales trends with optimized SQL queries, Power Query ETL pipelines, and DAX measures.",
     status: "Production",
     date: "30 Jan, 2026",
-    statsLabel1: "Endpoints",
-    statsVal1: "24/24",
-    statsLabel2: "Security",
-    statsVal2: "100% JWT",
+    statsLabel1: "Database",
+    statsVal1: "MySQL + SQL",
+    statsLabel2: "Reporting",
+    statsVal2: "DAX + Power BI",
     statsLabel3: "Released",
     statsVal3: "30 Jan, 2026",
-    techAvatarList: ["Node", "Express", "Mongo", "JWT", "TS"],
+    techAvatarList: ["PBI", "SQL", "MySQL", "ETL", "DAX"],
     keyFeatures: [
-      "Secure JWT authentication & role-based middleware",
-      "Optimized MongoDB data schemas & indexes",
-      "Express.js REST endpoint validation",
+      "Interactive Power BI dashboard integrated with MySQL for revenue, profit & regional sales analysis",
+      "Optimized SQL queries & Power Query ETL pipelines with DAX measures for automated KPI reporting",
+      "Executive dashboards with drill-through analysis, KPI cards, and interactive slicers",
     ],
-    stack: ["Node.js", "Express.js", "MongoDB", "JWT", "TypeScript"],
-    metric: "100% Secure Auth Pipeline",
-    github: "https://github.com/OmUmale19/Courses-Selling",
-    demo: "#",
-    gradient: "from-[#7c3aed] via-[#1f2937] to-[#4fc1ff]",
+    stack: ["Power BI", "SQL", "MySQL", "Power Query", "DAX", "ETL"],
+    metric: "Automated KPI Reporting & Business Analytics",
+    github: "https://github.com/OmUmale19/Sales_Insights",
+    demo: "https://app.powerbi.com/groups/me/reports/7fde7087-1626-413d-a69d-bdd7d983ff5d/df60d6cc76d190d0dc77?experience=power-bi",
+    gradient: "from-[#f59e0b] via-[#d97706] to-[#1e1b4b]",
   },
   {
     title: "Signal Analytics Dashboard",
@@ -395,9 +435,9 @@ export const projects: Project[] = [
 export const skills = {
   languages: ["Java", "Python", "C++", "JavaScript", "TypeScript", "SQL", "Bash"],
   frontend: ["Next.js", "ReactJS", "Tailwind CSS", "Material UI", "Recharts", "Spline", "Framer Motion"],
-  backend: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Prisma ORM"],
+  backend: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Drizzle ORM", "Prisma ORM", "Clerk Auth", "Stripe API"],
   aiml: ["Pandas", "Scikit-learn", "TensorFlow", "ETL Pipelines", "Isolation Forest"],
-  databases: ["PostgreSQL", "MySQL", "MongoDB"],
+  databases: ["PostgreSQL", "Neon Serverless Postgres", "MySQL", "MongoDB"],
   devops: ["Docker", "Kubernetes", "AWS", "Git", "CI/CD"],
   mobile: ["Android Notification Listener Service", "Regex Parsing", "IoT Systems"],
 };
